@@ -1,6 +1,6 @@
 # Lunar Lander DQN
 
-The goal is to train a Deep Q-Network to control the discrete Gymnasium LunarLander-v3 environment. This first step verifies the setup.
+The goal is to train a Deep Q-Network to control the discrete Gymnasium LunarLander-v3 environment. The setup check and random baseline are ready.
 
 ## Run the setup check
 
@@ -18,3 +18,13 @@ Model checkpoints stay local under models/ and are excluded from Git.
 ## AI assistance
 
 OpenAI Codex helped plan the project, explain reinforcement learning, set up dependencies and write the setup check.
+
+## Random policy baseline
+
+Run `uv run --locked baseline.py` to recreate the [100 scores](results/random.csv), [first episode trace](results/trace.csv) and histogram. Each action has probability 0.25 regardless of the observation. Environment seeds 42–141 and action seeds 10042–10141 make the run reproducible. The trace starts at reset. Each subsequent row contains the action and resulting observation.
+
+Mean undiscounted return was −183.90 points (sample SD 104.29), median −155.71, range −497.91 to +56.41. Episodes averaged 90.56 steps. All 100 ended with a −100 terminal reward, with no timeouts. Even the best episode failed. We count a +100 terminal reward as success under the installed LunarLander-v3 rules.
+
+![Histogram of random policy returns](results/random_returns.png)
+
+Codex wrote and ran the baseline script and summarised the results.
