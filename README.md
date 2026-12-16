@@ -28,3 +28,13 @@ Mean undiscounted return was −183.90 points (sample SD 104.29), median −155.
 ![Histogram of random policy returns](results/random_returns.png)
 
 Codex wrote and ran the baseline script and summarised the results.
+
+## Train the DQN
+
+Run `uv run python -m tests.test_dqn` for the network, target, replay and checkpoint checks. Start training with `uv run python train.py`. Use `--resume` after an interruption or `--folder models/run2` for a new experiment. The default budget is 500,000 environment steps, finishing the current episode.
+
+The 8–128–128–4 ReLU network estimates one discounted return per action. Training samples 64 transitions from a rolling buffer of 100,000. Starting at step 5,000, every fourth step uses Adam (0.0005), Smooth L1 loss and gradient norm clipping at 10. The target is the observed reward plus 0.99 times the largest target-network estimate at the next state. True terminal transitions use only the reward. The target network copies the online weights every 1,000 updates. Exploration falls linearly from 1 to 0.05 over 100,000 steps.
+
+Under models/run1, latest.pt stores training state including replay and optimiser at episode boundaries roughly every 5,000 steps. training.csv records returns, exploration and mean episode loss. Approximately every 25,000 steps, greedy validation on seeds 20000–20009 selects best.pth by mean score. final.pth stores the last weights. Load either weights file with QNetwork.load_state_dict on an instance. Reserve separate seeds for final evaluation. Proposed goals are a mean of at least 200 and 90% successful landings over 100 held-out episodes.
+
+Codex implemented the DQN, tests and training pipeline and launched the first experiment.
