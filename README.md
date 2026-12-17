@@ -125,7 +125,7 @@ I chose four criteria and agreed on the following weights with Codex.
 | Landing precision    |                2.0 | Absolute horizontal offset at first contact                         |
 | Simultaneous contact |                1.5 | Absolute difference between the first contact steps of the two legs |
 
-Only successful landings with complete measurements qualify for a passenger rating. These are, obviously, proxies for landing quality in a simulation, not actual measures of passenger comfort. Velocity and horizontal offset are in Gymnasium units.
+Only successful landings with complete measurements qualify for a passenger rating. Velocity and horizontal offset are in Gymnasium units.
 
 ### The black box
 
