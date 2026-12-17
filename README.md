@@ -61,3 +61,18 @@ Run `uv run python black_box.py` with the local models/run1/best.pth weights. Us
 The 34,829 steps reproduced the 256.00 mean and 94 successful episodes. All six remaining flights reached the 1,000-step time limit. Each leg touched at some point in each timeout, but none had both legs in contact at the final observation. The agent issued thrust commands on 53–59 of the last 100 steps in each timeout. This suggests continued corrections, though the traces alone cannot establish cause.
 
 Codex implemented the recorder and audit and summarised these measurements. Any scoring rules derived from these flights should be checked on fresh seeds.
+
+### Passenger ratings
+
+The student implemented both scoring functions in src/passenger_rating.py using a Codex-provided skeleton and agreed thresholds. Full points apply through 0.03 speed, 1° tilt, 0.05 offset and 2 steps. Points decrease linearly to zero at 0.25, 10°, 0.30 and 30 steps respectively.
+
+Codex wrote the tests and comparison, replayed seeds 31000–31099 with the same greedy checkpoint after thresholds were fixed, and saved the summaries in results/run1/fresh.csv. Run `uv run python -m unittest tests.test_rating` and `uv run python comfort.py` from the repository root to check scoring and reproduce the analysis from both saved datasets.
+
+| Successful flights | Mean rating | Pearson r | Spearman rho | Shared top ten |
+|---|---:|---:|---:|---:|
+| Original 94/100 | 8.47 | −0.174 | −0.258 | 0 |
+| Fresh 96/100 | 8.35 | −0.088 | −0.276 | 0 |
+
+![Reward and passenger ratings](results/run1/comfort.png)
+
+Neither sample supports the predicted positive association among successful flights. These results describe one trained policy and one subjective definition of comfort.
